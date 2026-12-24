@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Orbitron:wght@600;700;800;900&family=Outfit:wght@300..900&family=Prata&family=Rubik:wght@700;800;900&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+    --shiro-bg: #000000;
+    --shiro-surface: #06151e;
+    --shiro-teal: #0b4a61;
+    --shiro-crimson: #ff1a1a;
+    --shiro-muted: #8fa6b2;
+    color-scheme: dark;
+}
+
+* {
+    font-family: "Inter", "Outfit", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+html,
+body {
+    background-color: #000000;
+    color: #f5f9fb;
+    overflow-x: clip;
+    scroll-behavior: smooth;
+}
+
+::selection {
+    background-color: #ff1a1a;
+    color: #ffffff;
+}
+
+a.active hr {
+    display: block;
+}
+
+.prata-regular {
+    font-family: "Prata", serif;
+    font-weight: 400;
+    font-style: normal;
+}
+
+.font-display,
+.hero-wide-title {
+    font-family: "Orbitron", "Inter", sans-serif;
+}
+
+.font-wordmark,
+.hero-originals-wordmark {
+    font-family: "Rubik", "Inter", sans-serif;
+}
+
+.new-drops-section,
+.new-drops-section * {
+    font-family: "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+}
+
+.shiro-atmosphere {
+    background:
+        radial-gradient(ellipse 80% 45% at 50% 0%, rgba(11, 74, 97, 0.38) 0%, rgba(2, 10, 15, 0) 65%),
+        linear-gradient(180deg, #04131c 0%, #020a0f 45%, #000000 100%);
+}
+
+.shiro-grain {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.shiro-input {
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    color: #ffffff;
+    transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.shiro-input::placeholder {
+    color: rgba(255, 255, 255, 0.42);
+}
+
+.shiro-input:focus {
+    outline: none;
+    border-color: rgba(255, 255, 255, 0.65);
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.shiro-pill-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    background-color: transparent;
+    color: #ffffff;
+    transition: background-color 250ms ease, color 250ms ease, border-color 250ms ease;
+}
+
+.shiro-pill-btn:hover {
+    background-color: #ffffff;
+    color: #020a0f;
+}
+
+.shiro-primary-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 9999px;
+    background-color: #ffffff;
+    color: #020a0f;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    transition: background-color 250ms ease, color 250ms ease, transform 200ms ease;
+}
+
+.shiro-primary-btn:hover {
+    background-color: #ff1a1a;
+    color: #ffffff;
+}
+
+@keyframes dropFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.drop-fade-in {
+    animation: dropFadeIn 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes heroMarqueeScroll {
+    0% {
+        transform: translate3d(0, 0, 0);
+    }
+    100% {
+        transform: translate3d(-50%, 0, 0);
+    }
+}
+
+.hero-marquee-track {
+    animation: heroMarqueeScroll 34s linear infinite;
+    will-change: transform;
+}
+
+.hero-marquee-viewport:hover .hero-marquee-track {
+    animation-play-state: paused;
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+@media (max-width: 640px) {
+    a.active {
+        background-color: rgba(255, 26, 26, 0.16);
+        color: #ffffff;
+    }
+}
