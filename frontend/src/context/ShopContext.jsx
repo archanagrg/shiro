@@ -12,16 +12,9 @@ const ShopContextProvider = (props) => {
   const [search, setSearch] = useState('');
   const [showSearch, setShowSearch] = useState(false);
   const [cartItems, setCartItems] = useState({});
-  
-  // Load cached real products immediately so old fallback images never flash
-  const [products, setProducts] = useState(() => {
-    try {
-      const cached = localStorage.getItem('shiro_products');
-      return cached ? JSON.parse(cached) : [];
-    } catch {
-      return [];
-    }
-  });
+
+  // Start empty so only fresh products from the backend are ever shown
+  const [products, setProducts] = useState([]);
   const [loadingProducts, setLoadingProducts] = useState(true);
   const [token, setToken] = useState('');
   const navigate = useNavigate();
@@ -109,7 +102,6 @@ const ShopContextProvider = (props) => {
       const response = await axios.get(backendUrl + '/api/product/list');
       if (response.data.success) {
         setProducts(response.data.products);
-        localStorage.setItem('shiro_products', JSON.stringify(response.data.products));
       } else {
         toast.error(response.data.message);
       }
@@ -134,6 +126,8 @@ const ShopContextProvider = (props) => {
   };
 
   useEffect(() => {
+    // Remove the product copy saved by the earlier version
+    localStorage.removeItem('shiro_products');
     getProductsData();
   }, []);
 
