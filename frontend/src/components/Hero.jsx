@@ -1,7 +1,6 @@
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShopContext } from '../context/ShopContext';
-import { products as fallbackProducts } from '../assets/assets';
 import heroMountainsBg from '../assets/hero_mountains_bg.jpg';
 import heroLookbook from '../assets/hero_lookbook.png';
 
@@ -257,22 +256,19 @@ const Hero = () => {
     const dragRef = useRef({ active: false, startX: 0, startPhase: 0, moved: false });
     const isDraggingRef = useRef(false);
 
+    // Only live products are shown, so old bundled data never flashes on refresh
     const showcaseItems = useMemo(() => {
-        const hasLiveProducts = products && products.length > 0;
-        const rawSource = hasLiveProducts ? products : fallbackProducts;
-        const tshirts = rawSource.filter(isTshirt);
-        const source = (hasLiveProducts
-            ? [...tshirts].sort((a, b) => (b.date || 0) - (a.date || 0))
-            : tshirts
-        ).slice(0, 10);
-
-        return source.map((item) => ({
-            id: item._id,
-            name: item.name,
-            price: item.price,
-            image: Array.isArray(item.image) ? item.image[0] : item.image,
-            to: hasLiveProducts ? `/product/${item._id}` : '/collection',
-        }));
+        return (products || [])
+            .filter(isTshirt)
+            .sort((a, b) => (b.date || 0) - (a.date || 0))
+            .slice(0, 10)
+            .map((item) => ({
+                id: item._id,
+                name: item.name,
+                price: item.price,
+                image: Array.isArray(item.image) ? item.image[0] : item.image,
+                to: `/product/${item._id}`,
+            }));
     }, [products]);
 
     useEffect(() => {
@@ -479,7 +475,7 @@ const Hero = () => {
                         aria-hidden='true'
                         className='hero-originals-wordmark absolute bottom-[44%] sm:bottom-[46%] left-1/2 z-10 -translate-x-1/2 whitespace-nowrap text-center text-[clamp(2.6rem,7.2vw,6.2rem)] font-black uppercase leading-none tracking-[-0.04em] text-[#ff1a1a] drop-shadow-[0_0_26px_rgba(255,26,26,0.45)] select-none'
                     >
-                       SHIRO SPACE
+                        SHIRO SPACE
                     </div>
 
                     {/* Foreground lookbook models cutout */}
