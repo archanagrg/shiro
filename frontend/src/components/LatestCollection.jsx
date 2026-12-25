@@ -1,7 +1,6 @@
 import React, { useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ShopContext } from '../context/ShopContext';
-import { products as fallbackProducts } from '../assets/assets';
 import { getHomeSections } from '../utils/homeSections';
 
 const LatestCollection = () => {
@@ -13,7 +12,7 @@ const LatestCollection = () => {
 
     const newDropItems = useMemo(() => {
         const hasLiveProducts = products && products.length > 0;
-        const source = hasLiveProducts ? products : fallbackProducts;
+        const source = products || [];
         const { newDrops } = getHomeSections(source, 10);
 
         return newDrops.map((item) => ({
