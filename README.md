@@ -2,9 +2,9 @@
 
 An e-commerce web application.
 
-## 🚀 Live Demo
+## Live Demo
 
-[View Live Site](https://shiro.onrender.com)
+https://shiro.archanagrg.com.np
 
 ## 📁 Project Structure
 
@@ -12,19 +12,14 @@ An e-commerce web application.
 - `backend/` - Backend API
 - `admin/` - Admin panel
 
-## 🛠️ Tech Stack
+##  Tech Stack
 
-[Add your technologies here, e.g., React, Node.js, MongoDB, etc.]
+React, Node.js, MongoDB, Express.js
 
-## 💻 Installation
 
-[Add installation instructions]
 
-## 🔗 Links
+##  Links
 
 - **Live Site**: https://shiro.onrender.com
 - **Repository**: https://github.com/archanagrg/shiro
 
-## 📝 License
-
-[Add license information]
