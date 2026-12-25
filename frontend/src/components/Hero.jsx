@@ -248,7 +248,7 @@ const ArcGarment = ({ item, slotOffset, currency, isDraggingRef }) => {
 };
 
 const Hero = () => {
-    const { products, currency } = useContext(ShopContext);
+    const { products, currency, loadingProducts } = useContext(ShopContext);
     const [phase, setPhase] = useState(0);
     const heroRef = useRef(null);
     const pausedRef = useRef(false);
@@ -451,6 +451,13 @@ const Hero = () => {
                     style={{ perspective: '1050px' }}
                     className='relative z-20 w-full h-[215px] sm:h-[265px] lg:h-[300px] -mt-2 sm:-mt-4 cursor-grab active:cursor-grabbing select-none touch-pan-y overscroll-x-none overflow-visible'
                 >
+                    {loadingProducts && total === 0 && (
+                        <div className='absolute inset-0 flex items-center justify-center gap-6 animate-pulse'>
+                            {[1, 2, 3, 4, 5].map((n) => (
+                                <div key={n} className='h-40 w-32 shrink-0 rounded-xl bg-white/10' />
+                            ))}
+                        </div>
+                    )}
                     {slots.map(({ key, item, offset }) => (
                         <ArcGarment
                             key={key}
